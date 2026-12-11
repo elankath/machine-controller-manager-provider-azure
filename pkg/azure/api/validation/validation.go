@@ -389,7 +389,7 @@ func validateTags(tags map[string]string, fldPath *field.Path) field.ErrorList {
 			allErrs = append(allErrs, field.Invalid(fldPath.Child("key"), key, "tag key must contain only printable characters"))
 		}
 		if !isPrintableASCII(val) {
-			allErrs = append(allErrs, field.Invalid(fldPath.Child(key), val, "tag value must contain only printable characters"))
+			allErrs = append(allErrs, field.Invalid(fldPath.Child("value"), val, "tag value must contain only printable characters"))
 		}
 		if strings.HasPrefix(key, clusterKeyPrefix) {
 			clusterKeySet = true

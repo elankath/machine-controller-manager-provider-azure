@@ -615,7 +615,6 @@ func TestCharsetValidation(t *testing.T) {
 	const control = "bad\nvalue"
 
 	fldPath := field.NewPath("providerSpec")
-	g := NewWithT(t)
 
 	table := []struct {
 		description string
@@ -718,9 +717,9 @@ func TestCharsetValidation(t *testing.T) {
 			"should forbid control character in tag key",
 			func() field.ErrorList {
 				return validateTags(map[string]string{
-					control:                               "value",
-					"kubernetes.io-cluster-shoot--ns--x":  "1",
-					"kubernetes.io-role-node":             "1",
+					control:                              "value",
+					"kubernetes.io-cluster-shoot--ns--x": "1",
+					"kubernetes.io-role-node":            "1",
 				}, fldPath.Child("tags"))
 			},
 			"providerSpec.tags.key",
@@ -734,12 +733,13 @@ func TestCharsetValidation(t *testing.T) {
 					"kubernetes.io-role-node":            "1",
 				}, fldPath.Child("tags"))
 			},
-			"providerSpec.tags.my-key",
+			"providerSpec.tags.value",
 		},
 	}
 
 	for _, entry := range table {
 		t.Run(entry.description, func(_ *testing.T) {
+			g := NewWithT(t)
 			errList := entry.errList()
 			g.Expect(errList).To(ContainElement(PointTo(MatchFields(IgnoreExtras, Fields{
 				"Type":  Equal(field.ErrorTypeInvalid),
